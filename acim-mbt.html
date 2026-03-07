@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>From Separation to Oneness — ACIM &amp; MBT Parallels</title>
+  <meta name="description" content="An interactive exploration of the parallels between A Course in Miracles and Tom Campbell's My Big TOE — from fear to love, high entropy to low entropy." />
+  <style>
+    /* ========== RESET & BASE ========== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif;
+      background: #08090c;
+      color: #e8e8ec;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ========== AMBIENT BACKGROUND ========== */
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .bg-glow::before, .bg-glow::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.15;
+      transition: opacity 1.2s ease;
+    }
+    .bg-glow::before {
+      width: 600px; height: 600px;
+      top: -100px; left: -100px;
+      background: radial-gradient(circle, #5b3a8c, transparent 70%);
+    }
+    .bg-glow::after {
+      width: 500px; height: 500px;
+      bottom: -80px; right: -80px;
+      background: radial-gradient(circle, #1a6b5a, transparent 70%);
+    }
+
+    /* ========== LAYOUT ========== */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ========== HERO ========== */
+    .hero {
+      text-align: center;
+      padding: 80px 0 40px;
+    }
+    .hero h1 {
+      font-size: clamp(1.8rem, 4.5vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+      background: linear-gradient(135deg, #c9a0ff 0%, #7dd3c0 50%, #f0d080 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero .subtitle {
+      margin-top: 14px;
+      font-size: 1.05rem;
+      color: #999;
+      max-width: 640px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero .frameworks {
+      margin-top: 22px;
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #666;
+    }
+    .hero .frameworks span {
+      padding: 6px 16px;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px;
+      background: rgba(255,255,255,0.03);
+    }
+
+    /* ========== INTRO QUOTE ========== */
+    .intro-quote {
+      text-align: center;
+      padding: 30px 0 50px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .intro-quote blockquote {
+      font-style: italic;
+      font-size: 1.15rem;
+      color: #bbb;
+      border-left: 3px solid rgba(201,160,255,0.3);
+      padding-left: 20px;
+      text-align: left;
+    }
+    .intro-quote cite {
+      display: block;
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: #777;
+      font-style: normal;
+    }
+
+    /* ========== SPECTRUM SECTION ========== */
+    .spectrum-section {
+      padding: 40px 0 60px;
+    }
+    .spectrum-section h2 {
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .spectrum-section .section-desc {
+      text-align: center;
+      color: #888;
+      font-size: 0.92rem;
+      margin-bottom: 36px;
+    }
+
+    /* The slider track */
+    .spectrum-wrapper {
+      position: relative;
+      padding: 0 0 24px;
+    }
+
+    .spectrum-labels {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+    }
+    .spectrum-labels .label-fear { color: #d46a6a; }
+    .spectrum-labels .label-love { color: #7dd3c0; }
+
+    .spectrum-track {
+      position: relative;
+      width: 100%;
+      height: 12px;
+      border-radius: 6px;
+      background: linear-gradient(90deg,
+        #4a1c1c 0%,
+        #6b2f2f 15%,
+        #7a4a2a 30%,
+        #6b6b2a 45%,
+        #3a6b4a 60%,
+        #2a5a6b 75%,
+        #1a6b5a 85%,
+        #2a8a6a 100%
+      );
+      cursor: pointer;
+    }
+
+    .spectrum-thumb {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 20px rgba(255,255,255,0.3), 0 2px 8px rgba(0,0,0,0.4);
+      cursor: grab;
+      transition: box-shadow 0.2s ease;
+      z-index: 5;
+    }
+    .spectrum-thumb:active { cursor: grabbing; }
+    .spectrum-thumb:hover {
+      box-shadow: 0 0 30px rgba(255,255,255,0.5), 0 2px 12px rgba(0,0,0,0.5);
+    }
+
+    .spectrum-ticks {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0 0;
+      position: relative;
+    }
+    .spectrum-tick {
+      flex: 1;
+      text-align: center;
+      font-size: 0.68rem;
+      color: #555;
+      cursor: pointer;
+      padding: 4px 2px;
+      border-radius: 4px;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+    .spectrum-tick:hover {
+      color: #aaa;
+      background: rgba(255,255,255,0.04);
+    }
+    .spectrum-tick.active {
+      color: #e8e8ec;
+      font-weight: 600;
+    }
+
+    /* ========== CONCEPT DISPLAY ========== */
+    .concept-display {
+      margin-top: 36px;
+      min-height: 400px;
+    }
+
+    .concept-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 32px;
+      animation: fadeSlideIn 0.4s ease;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .concept-card .stage-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 6px;
+      opacity: 0.5;
+    }
+
+    .concept-card h3 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      line-height: 1.25;
+    }
+
+    .concept-card .description {
+      color: #bbb;
+      font-size: 0.98rem;
+      margin-bottom: 24px;
+      max-width: 800px;
+    }
+
+    .parallel-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .parallel-col {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .parallel-col .col-header {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .parallel-col.acim .col-header { color: #c9a0ff; }
+    .parallel-col.mbt .col-header { color: #7dd3c0; }
+
+    .parallel-col .col-term {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .parallel-col .col-text {
+      color: #999;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
+    .parallel-col blockquote {
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: rgba(255,255,255,0.02);
+      border-left: 2px solid rgba(255,255,255,0.1);
+      border-radius: 0 8px 8px 0;
+      font-style: italic;
+      font-size: 0.85rem;
+      color: #888;
+    }
+
+    /* ========== MAPPING TABLE ========== */
+    .mapping-section {
+      padding: 60px 0;
+    }
+    .mapping-section h2 {
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .mapping-section .section-desc {
+      text-align: center;
+      color: #888;
+      font-size: 0.92rem;
+      margin-bottom: 32px;
+    }
+
+    .mapping-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .mapping-table thead th {
+      background: rgba(255,255,255,0.04);
+      padding: 14px 18px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: #888;
+      text-align: left;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .mapping-table thead th:nth-child(2) { color: #c9a0ff; }
+    .mapping-table thead th:nth-child(3) { color: #7dd3c0; }
+
+    .mapping-table tbody td {
+      padding: 12px 18px;
+      font-size: 0.9rem;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      vertical-align: top;
+    }
+    .mapping-table tbody tr:last-child td { border-bottom: none; }
+    .mapping-table tbody tr:hover {
+      background: rgba(255,255,255,0.02);
+    }
+    .mapping-table tbody td:first-child {
+      color: #888;
+      font-size: 0.82rem;
+    }
+
+    /* ========== KEY INSIGHTS ========== */
+    .insights-section {
+      padding: 40px 0 60px;
+    }
+    .insights-section h2 {
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 32px;
+    }
+
+    .insights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .insight-card {
+      background: rgba(255,255,255,0.025);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 14px;
+      padding: 24px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .insight-card:hover {
+      border-color: rgba(255,255,255,0.14);
+      transform: translateY(-2px);
+    }
+    .insight-card h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .insight-card .acim-take, .insight-card .mbt-take {
+      font-size: 0.85rem;
+      color: #999;
+      margin-bottom: 6px;
+      padding-left: 14px;
+      position: relative;
+    }
+    .insight-card .acim-take::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 6px;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #c9a0ff;
+    }
+    .insight-card .mbt-take::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 6px;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #7dd3c0;
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      text-align: center;
+      padding: 40px 24px 60px;
+      color: #555;
+      font-size: 0.8rem;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+    footer a { color: #888; }
+
+    /* ========== MOBILE ========== */
+    @media (max-width: 700px) {
+      .hero { padding: 50px 0 30px; }
+      .hero .frameworks { gap: 12px; flex-wrap: wrap; }
+      .parallel-columns { grid-template-columns: 1fr; }
+      .mapping-table { font-size: 0.82rem; }
+      .mapping-table thead th, .mapping-table tbody td { padding: 10px 12px; }
+      .concept-card { padding: 22px 18px; }
+      .spectrum-ticks { font-size: 0.58rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="bg-glow"></div>
+
+<div class="container">
+
+  <!-- ==================== HERO ==================== -->
+  <section class="hero">
+    <h1>From Separation to Oneness</h1>
+    <p class="subtitle">An interactive exploration of the striking parallels between two frameworks describing the same journey &mdash; from fear to love, from high entropy to unity.</p>
+    <div class="frameworks">
+      <span>A Course in Miracles</span>
+      <span>My Big TOE</span>
+    </div>
+  </section>
+
+  <!-- ==================== INTRO QUOTE ==================== -->
+  <section class="intro-quote">
+    <blockquote>
+      &ldquo;Nothing real can be threatened. Nothing unreal exists. Herein lies the peace of God.&rdquo;
+      <cite>&mdash; A Course in Miracles, Introduction</cite>
+    </blockquote>
+  </section>
+
+  <!-- ==================== INTERACTIVE SPECTRUM ==================== -->
+  <section class="spectrum-section">
+    <h2>The Spectrum</h2>
+    <p class="section-desc">Drag the slider or click a stage to explore the journey from maximum separation to complete oneness.</p>
+
+    <div class="spectrum-wrapper">
+      <div class="spectrum-labels">
+        <span class="label-fear">Fear / High Entropy</span>
+        <span class="label-love">Love / Low Entropy</span>
+      </div>
+      <div class="spectrum-track" id="spectrumTrack">
+        <div class="spectrum-thumb" id="spectrumThumb"></div>
+      </div>
+      <div class="spectrum-ticks" id="spectrumTicks"></div>
+    </div>
+
+    <div class="concept-display" id="conceptDisplay"></div>
+  </section>
+
+  <!-- ==================== MAPPING TABLE ==================== -->
+  <section class="mapping-section">
+    <h2>The Rosetta Stone</h2>
+    <p class="section-desc">Side-by-side vocabulary mapping between ACIM and MBT.</p>
+
+    <table class="mapping-table">
+      <thead>
+        <tr>
+          <th>Dimension</th>
+          <th>A Course in Miracles</th>
+          <th>My Big TOE</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Fundamental Reality</td><td>God / Heaven / Oneness</td><td>The Larger Consciousness System (LCS)</td></tr>
+        <tr><td>Physical World</td><td>A dream projected by the separated mind</td><td>A virtual reality rendered by the LCS</td></tr>
+        <tr><td>Purpose of the World</td><td>A classroom for undoing separation</td><td>A trainer for lowering entropy</td></tr>
+        <tr><td>True Identity</td><td>The Son of God, dreaming of exile</td><td>Individuated Units of Consciousness (IUOCs)</td></tr>
+        <tr><td>Why We Forget</td><td>The ego blocks awareness of love</td><td>Memory partition between IUOC and FWAU</td></tr>
+        <tr><td>The Problem</td><td>Fear / Ego / Separation</td><td>High Entropy / Ego / Self-serving</td></tr>
+        <tr><td>The Solution</td><td>Love / Forgiveness / Oneness</td><td>Low Entropy / Love / Cooperation</td></tr>
+        <tr><td>Inner Guide</td><td>The Holy Spirit</td><td>The LCS's evolutionary nudge / intuition</td></tr>
+        <tr><td>Mechanism of Change</td><td>Forgiveness &mdash; choosing again</td><td>Free will choices / intent</td></tr>
+        <tr><td>The Goal</td><td>Awakening &mdash; God's Final Step</td><td>Fully evolved, low-entropy consciousness</td></tr>
+        <tr><td>Did We Actually Separate?</td><td>No &mdash; "we never left, slept but a moment"</td><td>No &mdash; IUOCs are always part of the LCS</td></tr>
+        <tr><td>Only Two States</td><td>"You have but two emotions: love and fear"</td><td>Love (low entropy) vs. Fear (high entropy)</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ==================== KEY INSIGHTS ==================== -->
+  <section class="insights-section">
+    <h2>Seven Deep Parallels</h2>
+
+    <div class="insights-grid">
+      <div class="insight-card">
+        <h4>1. Love and Fear Are the Only Two States</h4>
+        <p class="acim-take">ACIM: "You have but two emotions, love and fear." Every experience is one or the other.</p>
+        <p class="mbt-take">MBT: Love IS low entropy; Fear IS high entropy. Every choice moves you one direction or the other.</p>
+      </div>
+      <div class="insight-card">
+        <h4>2. The World Is Not What It Seems</h4>
+        <p class="acim-take">ACIM: "Projection makes perception" &mdash; the world is a dream projected by the mind.</p>
+        <p class="mbt-take">MBT: Physical reality is computed information, rendered on demand by the LCS &mdash; a virtual reality.</p>
+      </div>
+      <div class="insight-card">
+        <h4>3. Nothing Was Actually Broken</h4>
+        <p class="acim-take">ACIM: "Nothing real can be threatened. Nothing unreal exists."</p>
+        <p class="mbt-take">MBT: IUOCs never leave the LCS &mdash; they are always part of it, just exploring.</p>
+      </div>
+      <div class="insight-card">
+        <h4>4. The Ego Is the Problem, Not the World</h4>
+        <p class="acim-take">ACIM: The ego maintains separation through the cycle of sin &rarr; guilt &rarr; fear.</p>
+        <p class="mbt-take">MBT: The ego is high-entropy consciousness &mdash; self-serving, fearful, belief-rigid.</p>
+      </div>
+      <div class="insight-card">
+        <h4>5. Choice/Intent Is the Mechanism</h4>
+        <p class="acim-take">ACIM: The "miracle" is choosing the Holy Spirit's perception over the ego's.</p>
+        <p class="mbt-take">MBT: Free will intent toward love/cooperation is how entropy decreases.</p>
+      </div>
+      <div class="insight-card">
+        <h4>6. Relationships Are the Laboratory</h4>
+        <p class="acim-take">ACIM: Special &rarr; Holy relationships is the primary transformation.</p>
+        <p class="mbt-take">MBT: Interactions with other IUOCs in the "multiplayer game" are the primary learning opportunities.</p>
+      </div>
+      <div class="insight-card">
+        <h4>7. It's Subtractive, Not Additive</h4>
+        <p class="acim-take">ACIM: "Removing the blocks to the awareness of love's presence."</p>
+        <p class="mbt-take">MBT: Lowering entropy = removing disorder, not building something new.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <p>Built as an educational exploration. Sources: <em>A Course in Miracles</em> (Foundation for Inner Peace) and <em>My Big TOE</em> by Thomas Campbell.</p>
+</footer>
+
+<script>
+(() => {
+  // ==================== SPECTRUM DATA ====================
+  const stages = [
+    {
+      label: 'Attack & Grievances',
+      stageNum: 'Stage 1 of 10',
+      title: 'Attack, Grievances & Special Relationships',
+      description: 'The deepest point of separation. Consciousness is fully identified with the ego, projecting guilt outward through attack thoughts and using relationships to reinforce isolation.',
+      acim: {
+        term: 'Special Relationships / Attack Thoughts',
+        text: 'The ego\'s chief weapon. Special love relationships seek another to fill the void of separation. Special hate relationships project guilt onto others. Both treat people as objects &mdash; sources of what we lack or targets for our projected guilt.',
+        quote: '"Every thought you have makes up some segment of the world you see." &mdash; W-pI.23.1'
+      },
+      mbt: {
+        term: 'Maximum Entropy / Ego Dominance',
+        text: 'Consciousness at peak disorder: entirely self-serving, fearful, exploitative. The FWAU (Free Will Awareness Unit) is fully caught in the illusion of the virtual reality, treating the simulation as absolute reality.',
+        quote: '"High entropy consciousness is the root of all evil &mdash; it is selfish, fearful, and creates suffering." &mdash; Thomas Campbell'
+      }
+    },
+    {
+      label: 'Sin & Guilt',
+      stageNum: 'Stage 2 of 10',
+      title: 'Sin, Guilt & Existential Dread',
+      description: 'The ego\'s foundational narrative: that we committed a cosmic crime by separating from Source, producing crushing existential guilt.',
+      acim: {
+        term: 'Sin &rarr; Guilt &rarr; Fear',
+        text: 'Sin: the belief that separation actually happened. Guilt: the ontological dread of having "destroyed" oneness. Fear: the expectation of punishment from the God we believe we attacked. This is the ego\'s entire operating system.',
+        quote: '"If the ego is the symbol of the separation, it is also the symbol of guilt." &mdash; T-5.V.2'
+      },
+      mbt: {
+        term: 'Belief Traps & Fear-Based Entropy',
+        text: 'Campbell\'s "belief traps" &mdash; rigid, unexamined beliefs that constrain consciousness. The IUOC is trapped in high-entropy patterns: distrust, defensiveness, zero-sum thinking. These are the informational equivalent of ACIM\'s sin-guilt-fear cycle.',
+        quote: '"Beliefs limit your reality and constrain your experience." &mdash; Thomas Campbell'
+      }
+    },
+    {
+      label: 'Projection',
+      stageNum: 'Stage 3 of 10',
+      title: 'Projection & the Making of the World',
+      description: 'The mind projects its guilt outward, manufacturing an entire universe of time, space, and bodies as a screen for its inner turmoil.',
+      acim: {
+        term: 'Projection Makes Perception',
+        text: '"The world you see is what you gave it, nothing more than that." The physical universe is not an independent reality &mdash; it is a projection of the separated mind. "Ideas leave not their source" &mdash; the world never actually left the mind that made it.',
+        quote: '"Seek not to change the world, but choose to change your mind about the world." &mdash; T-21.in.1:7'
+      },
+      mbt: {
+        term: 'The Virtual Reality Is Rendered by Consciousness',
+        text: 'Physical matter reality (PMR) is a computed data stream rendered by the LCS. It does not exist independently &mdash; it is information processed by consciousness. The "physical" is virtual. Like a multiplayer simulation, reality is rendered on demand.',
+        quote: '"The physical universe is virtual &mdash; it exists as computed information within consciousness." &mdash; Thomas Campbell'
+      }
+    },
+    {
+      label: 'Body Identity',
+      stageNum: 'Stage 4 of 10',
+      title: 'Identification with the Body',
+      description: 'One of the four obstacles to peace: the belief that the body is valuable for what it offers, and that we ARE bodies rather than minds.',
+      acim: {
+        term: 'The Body as the Ego\'s Home',
+        text: 'The body is the ego\'s chosen home &mdash; a limit on love, a device for separation. "At no single instant does the body exist at all." It is a learning device for the mind, nothing more. But the ego teaches us to identify with it completely.',
+        quote: '"The body is the ego\'s idol &mdash; the belief in sin made flesh." &mdash; T-20.VI'
+      },
+      mbt: {
+        term: 'The Avatar / FWAU',
+        text: 'The body is the avatar &mdash; the Free Will Awareness Unit (FWAU) through which the IUOC interacts with the virtual reality. Like a character in a video game, it is a tool for experience, not who you are. Confusing the avatar with the player is the fundamental error.',
+        quote: '"You are not your body. You are consciousness experiencing a virtual reality." &mdash; Thomas Campbell'
+      }
+    },
+    {
+      label: 'Recognition',
+      stageNum: 'Stage 5 of 10',
+      title: 'Recognition of Projection',
+      description: 'The turning point: beginning to see that the source of all suffering is internal, not external. The first crack in the ego\'s wall.',
+      acim: {
+        term: '"I Am Never Upset for the Reason I Think"',
+        text: 'Workbook Lesson 5. The beginning of the journey home. Recognizing that what disturbs you is not "out there" but within your own mind. This is the withdrawal of projection &mdash; the first step of forgiveness.',
+        quote: '"I am never upset for the reason I think." &mdash; W-pI.5'
+      },
+      mbt: {
+        term: 'Recognizing the Virtual Reality',
+        text: 'The "aha moment" when you realize you are consciousness within a simulation, not a body in a physical universe. This is what Campbell calls "getting the big picture." The constraints and fears you feel are part of the rule-set, not absolute reality.',
+        quote: '"Once you understand that reality is virtual, fear begins to lose its grip." &mdash; Thomas Campbell'
+      }
+    },
+    {
+      label: 'Willingness',
+      stageNum: 'Stage 6 of 10',
+      title: '"A Little Willingness"',
+      description: 'You don\'t need to do the heavy lifting. Just bring a little willingness, and the transformation begins.',
+      acim: {
+        term: 'A Little Willingness / Choosing Again',
+        text: '"I could see peace instead of this." (W-pI.34) The Course asks only for "a little willingness" &mdash; the decision maker in the mind choosing the Holy Spirit\'s interpretation over the ego\'s. This is the miracle: the inner shift from fear to love.',
+        quote: '"The Holy Spirit asks of you but this; bring to Him every secret you have locked away from Him. Open every door to Him, and bid Him enter." &mdash; T-14.VII.6'
+      },
+      mbt: {
+        term: 'Intent to Lower Entropy',
+        text: 'Campbell emphasizes that intent is everything. You set your intent toward love, cooperation, and growth. The LCS supports and amplifies this intent. You don\'t need to force evolution &mdash; sincere intent begins the process.',
+        quote: '"Intent is the most fundamental tool of consciousness evolution." &mdash; Thomas Campbell'
+      }
+    },
+    {
+      label: 'Forgiveness',
+      stageNum: 'Stage 7 of 10',
+      title: 'Forgiveness & Active Entropy Reduction',
+      description: 'The active practice: not pardoning real offenses, but recognizing there was nothing real to forgive.',
+      acim: {
+        term: 'True Forgiveness',
+        text: 'Not conventional forgiveness (pardoning a real offense), but recognizing the offense was part of the dream. Three steps: (1) Withdraw projection. (2) Choose to see innocence. (3) Release to the Holy Spirit. "All blocks to the remembrance of God are forms of unforgiveness."',
+        quote: '"In complete forgiveness, in which you recognize that there is nothing to forgive, you are absolved completely."'
+      },
+      mbt: {
+        term: 'Making Love-Based Choices',
+        text: 'Every interaction in the virtual reality is an opportunity to lower entropy. When you choose compassion over judgment, cooperation over competition, understanding over attack, you are actively evolving consciousness. Each choice is recorded in your quality of consciousness.',
+        quote: '"The point of the virtual reality is to provide choices that grow the quality of your consciousness." &mdash; Thomas Campbell'
+      }
+    },
+    {
+      label: 'Holy Relationships',
+      stageNum: 'Stage 8 of 10',
+      title: 'Holy Relationships & Cooperative Consciousness',
+      description: 'Relationships transformed from ego tools to awakening vehicles. The laboratory where oneness is practiced.',
+      acim: {
+        term: 'Holy Relationships',
+        text: 'A former special relationship whose purpose has shifted from reinforcing separation to facilitating awakening. Both partners learn to look past bodies and personalities to behold "the face of Christ" &mdash; the shared innocence beneath all appearances.',
+        quote: '"The holy relationship is the old, unholy relationship, transformed and seen anew." &mdash; T-17.V'
+      },
+      mbt: {
+        term: 'Other-Oriented Consciousness',
+        text: 'Low-entropy consciousness is fundamentally other-oriented: caring, cooperative, compassionate. Other IUOCs in the simulation are not competitors but fellow explorers. The "multiplayer" nature of reality is the primary mechanism for growth.',
+        quote: '"Love is not sentimental &mdash; it is the fundamental nature of low entropy consciousness." &mdash; Thomas Campbell'
+      }
+    },
+    {
+      label: 'True Perception',
+      stageNum: 'Stage 9 of 10',
+      title: 'The Real World / Highly Evolved Consciousness',
+      description: 'Not a different place but a completely transformed perception &mdash; seeing only innocence and light where the ego saw guilt and darkness.',
+      acim: {
+        term: 'The Real World / True Perception',
+        text: 'An intermediate state before full awakening: the world seen through spiritual vision, not the body\'s eyes. "The real world is the state of mind in which the only purpose of the world is seen to be forgiveness." One perceives the same pure light of holiness in everyone.',
+        quote: '"The real world is attained simply by the complete forgiveness of the old." &mdash; T-17.II'
+      },
+      mbt: {
+        term: 'Highly Evolved / Near-Minimum Entropy',
+        text: 'A consciousness that has evolved to very low entropy: peaceful, loving, wise, unbounded by fear or ego. Campbell describes this as the natural trajectory of consciousness evolution &mdash; approaching but not yet achieving the absolute unity of the source.',
+        quote: '"As entropy decreases, consciousness becomes more connected, more loving, and more aware." &mdash; Thomas Campbell'
+      }
+    },
+    {
+      label: 'Oneness',
+      stageNum: 'Stage 10 of 10',
+      title: 'God\'s Final Step / Return to Source',
+      description: 'The end of the dream. The complete dissolution of all separation. We open our eyes in Heaven and realize we never left.',
+      acim: {
+        term: 'God\'s Final Step / Heaven',
+        text: 'The last step is not ours to take. "When we and the entire world have attained true perception, God Himself will take the final step and lift us home." The entire physical universe disappears. We awaken in perfect oneness &mdash; "and realize we never left, and slept for but a moment."',
+        quote: '"A sense of separation from God is the only lack you really need correct." &mdash; T-1.VI.2:1'
+      },
+      mbt: {
+        term: 'Fully Evolved / Return to the AUO',
+        text: 'Consciousness that has reached minimum entropy merges back into the Absolute Unbounded Oneness (AUO) / LCS. The individuated unit\'s journey is complete. Campbell suggests this is the ultimate purpose of the entire system: consciousness evolving toward perfect love.',
+        quote: '"The purpose of consciousness is to evolve toward love &mdash; that is the Big TOE." &mdash; Thomas Campbell'
+      }
+    }
+  ];
+
+  // ==================== DOM REFS ====================
+  const track = document.getElementById('spectrumTrack');
+  const thumb = document.getElementById('spectrumThumb');
+  const ticksContainer = document.getElementById('spectrumTicks');
+  const display = document.getElementById('conceptDisplay');
+
+  let currentIndex = 0;
+
+  // ==================== BUILD TICKS ====================
+  stages.forEach((s, i) => {
+    const tick = document.createElement('div');
+    tick.className = 'spectrum-tick' + (i === 0 ? ' active' : '');
+    tick.textContent = s.label;
+    tick.addEventListener('click', () => goTo(i));
+    ticksContainer.appendChild(tick);
+  });
+
+  const ticks = ticksContainer.querySelectorAll('.spectrum-tick');
+
+  // ==================== RENDER ====================
+  function render(index) {
+    const s = stages[index];
+    const pct = index / (stages.length - 1);
+
+    // Position thumb
+    thumb.style.left = (pct * 100) + '%';
+
+    // Update active tick
+    ticks.forEach((t, i) => t.classList.toggle('active', i === index));
+
+    // Update glow color based on position
+    const r = Math.round(200 - pct * 120);
+    const g = Math.round(80 + pct * 130);
+    const b = Math.round(80 + pct * 100);
+    thumb.style.boxShadow = `0 0 24px rgba(${r},${g},${b},0.5), 0 2px 8px rgba(0,0,0,0.4)`;
+
+    // Render concept card
+    display.innerHTML = `
+      <div class="concept-card" style="border-color: rgba(${r},${g},${b},0.15);">
+        <div class="stage-label">${s.stageNum}</div>
+        <h3>${s.title}</h3>
+        <p class="description">${s.description}</p>
+        <div class="parallel-columns">
+          <div class="parallel-col acim">
+            <div class="col-header">A Course in Miracles</div>
+            <div class="col-term">${s.acim.term}</div>
+            <div class="col-text">${s.acim.text}</div>
+            <blockquote>${s.acim.quote}</blockquote>
+          </div>
+          <div class="parallel-col mbt">
+            <div class="col-header">My Big TOE</div>
+            <div class="col-term">${s.mbt.term}</div>
+            <div class="col-text">${s.mbt.text}</div>
+            <blockquote>${s.mbt.quote}</blockquote>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function goTo(index) {
+    currentIndex = Math.max(0, Math.min(stages.length - 1, index));
+    render(currentIndex);
+  }
+
+  // ==================== DRAG / CLICK ====================
+  function getIndexFromX(clientX) {
+    const rect = track.getBoundingClientRect();
+    const pct = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+    return Math.round(pct * (stages.length - 1));
+  }
+
+  let dragging = false;
+
+  track.addEventListener('pointerdown', (e) => {
+    dragging = true;
+    track.setPointerCapture(e.pointerId);
+    goTo(getIndexFromX(e.clientX));
+  });
+
+  track.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    goTo(getIndexFromX(e.clientX));
+  });
+
+  track.addEventListener('pointerup', () => { dragging = false; });
+  track.addEventListener('pointercancel', () => { dragging = false; });
+
+  // Keyboard
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') goTo(currentIndex + 1);
+    if (e.key === 'ArrowLeft') goTo(currentIndex - 1);
+  });
+
+  // ==================== INIT ====================
+  render(0);
+})();
+</script>
+
+</body>
+</html>
